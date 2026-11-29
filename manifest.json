@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Video Tweaks for Varzesh3",
-  "version": "1.1.0",
+  "version": "0.0.0",
   "description": "On video.varzesh3.com and .ir: unmute on play, disable next-video autoplay, pick the highest quality and set a custom speed.",
   "icons": {
     "32": "icons/icon-32.png",

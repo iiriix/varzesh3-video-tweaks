@@ -3,6 +3,7 @@ export default {
   ignoreFiles: [
     "README.md",
     "AMO_LISTING.md",
+    "CLAUDE.md",
     "LICENSE",
     "web-ext-config.mjs",
     "package.json",
