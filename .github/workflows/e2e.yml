@@ -55,30 +55,11 @@ jobs:
       - name: Site reachable
         run: curl -sS -o /dev/null -w '%{http_code} in %{time_total}s\n' --max-time 30 https://video.varzesh3.ir/
 
-      # Temporary diagnostic: can the runner fetch the test video's stream?
-      - name: Stream reachable
-        continue-on-error: true
+      # Firefox on Linux decodes the site's H.264/AAC streams with the system's FFmpeg libraries.
+      - name: Install video decoders
         run: |
-          fetch() {
-            echo "== $1"
-            curl -sS -o body -D headers -w 'status %{http_code}, %{content_type}, ip %{remote_ip}, %{time_total}s\n' \
-              --max-time 30 -A 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0' \
-              -H 'Origin: https://video.varzesh3.ir' -H 'Referer: https://video.varzesh3.ir/' "$1" || true
-            grep -iE '^(server|location|cf-|ar-|x-)' headers || true
-            [[ $2 == binary ]] || { head -c 400 body; echo; }
-          }
-          master='https://r1-vod.varzesh3.ir/vod/568113/3/1/master.m3u8?cid=568113&ut=operator&q=multiple&uid=0&pid=497510&utn=0'
-          fetch "$master"
-          variant=$(grep -v '^#' body | grep -m1 . || true)
-          if [[ -n "$variant" ]]; then
-            [[ "$variant" == http* ]] || variant="${master%/*}/$variant"
-            fetch "$variant"
-            segment=$(grep -v '^#' body | grep -m1 . || true)
-            if [[ -n "$segment" ]]; then
-              [[ "$segment" == http* ]] || segment="${variant%/*}/$segment"
-              fetch "$segment" binary
-            fi
-          fi
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends libavcodec-extra
 
       - name: E2E tests
         env:
