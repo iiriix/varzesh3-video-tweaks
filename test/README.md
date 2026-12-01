@@ -25,7 +25,10 @@ Firefox and once with an Android user agent, which makes the site's player use i
 quality switching. These tests are the ones that catch changes on the site itself.
 
 Requirements: network access, Firefox, and geckodriver. With the snap Firefox, the snap's
-geckodriver is used automatically. Environment variables:
+geckodriver is used automatically. Any other Firefox on Linux plays the site's H.264/AAC video
+with the system's FFmpeg libraries, so install them (e.g. `libavcodec-extra` on Debian/Ubuntu);
+without them the site's player fails to load and every test that opens a video times out.
+Environment variables:
 
 | Variable | Purpose |
 |---|---|
