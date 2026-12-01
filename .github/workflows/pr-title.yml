@@ -1,0 +1,13 @@
+# Managed by iiriix/github-workflows (templates/common). Local edits are overwritten by the next sync.
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional:
+    uses: iiriix/github-workflows/.github/workflows/conventional-pr-title.yml@v1
