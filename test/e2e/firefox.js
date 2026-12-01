@@ -103,6 +103,7 @@ export async function waitForPlayer(driver, predicate, { timeout = 30000, messag
       readyState: document.readyState,
       videojs: !!window.videojs,
       players: window.videojs ? videojs.getAllPlayers().map((p) => p.el() && p.el().className) : null,
+      playerErrors: window.videojs ? videojs.getAllPlayers().map((p) => p.error() && { code: p.error().code, message: p.error().message }) : null,
       videoElements: document.querySelectorAll("video").length,
     };`).catch((err) => String(err));
     throw new Error(`Timed out waiting for ${message}. Last player state: ${JSON.stringify(last)}. Page: ${JSON.stringify(page)}`);
