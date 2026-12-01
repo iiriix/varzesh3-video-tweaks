@@ -65,3 +65,9 @@ click/tap/key instead (`unmuteOnUserGesture`).
   `AMO_LISTING.md` (AMO summary max 250 chars).
 - `web-ext-config.mjs` controls what goes into the package (docs, tests, config and `CLAUDE.md` are
   excluded; dotfiles such as `.github/` are excluded by web-ext itself).
+
+## Commits
+
+- Use Conventional Commits for commit messages and PR titles (`<type>: <lowercase description>`, e.g.
+  `fix: re-apply speed after quality switch`). PRs are squash-merged with the title as the message,
+  and semantic-release picks the next version from it (`feat` minor, `fix` patch, `!` major).
