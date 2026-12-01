@@ -1,0 +1,28 @@
+# Managed by iiriix/github-workflows (templates/firefox-addon). Local edits are overwritten by the next sync.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only show the next version
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    uses: iiriix/github-workflows/.github/workflows/firefox-addon-release.yml@v1
+    with:
+      dry-run: ${{ inputs.dry-run }}
+      node-version: "24"
+      check-command: npm run check
+    secrets:
+      AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+      AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
