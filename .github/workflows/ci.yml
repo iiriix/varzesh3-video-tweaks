@@ -1,0 +1,23 @@
+# Managed by iiriix/github-workflows (templates/firefox-addon). Local edits are overwritten by the next sync.
+# Expects npm scripts `check` (lint + unit tests) and `build` (writes one .zip to web-ext-artifacts/).
+name: CI
+
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  addon:
+    uses: iiriix/github-workflows/.github/workflows/firefox-addon-ci.yml@v1
+    with:
+      node-version: "24"
+      check-command: npm run check
+      build-command: npm run build
