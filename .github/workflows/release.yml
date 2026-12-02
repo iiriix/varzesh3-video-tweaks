@@ -25,4 +25,6 @@ jobs:
       dry-run: ${{ inputs.dry-run }}
       node-version: "24"
       check-command: npm run check
-    secrets: inherit
+    secrets:
+      AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+      AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
