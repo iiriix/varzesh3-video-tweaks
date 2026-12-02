@@ -12,7 +12,9 @@ on:
         default: true
 
 permissions:
-  contents: write
+  contents: write # tags, GitHub release
+  issues: write # "released in vX.Y.Z" comments
+  pull-requests: write
 
 concurrency:
   group: release
