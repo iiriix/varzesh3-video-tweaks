@@ -9,8 +9,8 @@
     }],
     ["@semantic-release/github", {
       "assets": [{ "path": "web-ext-artifacts/*.zip" }],
-      "successComment": false,
-      "failComment": false,
+      "successCommentCondition": true,
+      "failCommentCondition": false,
       "releasedLabels": false
     }]
   ]
