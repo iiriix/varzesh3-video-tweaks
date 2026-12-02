@@ -1,4 +1,7 @@
 # Managed by iiriix/github-workflows (templates/firefox-addon). Local edits are overwritten by the next sync.
+# Requires an environment `addons.mozilla.org` in this repository, limited to `main`, holding the
+# secrets AMO_API_KEY (JWT issuer) and AMO_API_SECRET (JWT secret). Don't add them as repository
+# secrets: the AMO job reads them from the environment.
 name: Release
 
 on:
@@ -23,6 +26,3 @@ jobs:
       dry-run: ${{ inputs.dry-run }}
       node-version: "24"
       check-command: npm run check
-    secrets:
-      AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
-      AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
