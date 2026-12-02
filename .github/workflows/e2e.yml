@@ -4,14 +4,6 @@ name: E2E
 
 on:
   pull_request:
-    paths:
-      - "*.js"
-      - "*.html"
-      - manifest.json
-      - package.json
-      - package-lock.json
-      - test/e2e/**
-      - .github/workflows/e2e.yml
   schedule:
     - cron: "30 13 * * *" # daily, 13:30 UTC
   workflow_dispatch:
@@ -29,8 +21,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Detect changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      e2e: ${{ steps.filter.outputs.e2e }}
+    steps:
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          filters: |
+            e2e:
+              - "*.js"
+              - "*.mjs"
+              - "*.html"
+              - manifest.json
+              - package.json
+              - package-lock.json
+              - test/e2e/**
+              - .github/workflows/e2e.yml
+
   e2e:
-    name: Live site (Firefox)
+    name: E2E tests
+    needs: changes
+    # Runs outside PRs, when relevant files changed, and when detection itself failed.
+    if: >-
+      !cancelled() && (github.event_name != 'pull_request'
+      || needs.changes.result != 'success' || needs.changes.outputs.e2e == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
