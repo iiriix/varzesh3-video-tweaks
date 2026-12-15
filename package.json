@@ -15,7 +15,7 @@
     "build": "web-ext build"
   },
   "devDependencies": {
-    "selenium-webdriver": "^4.54.0",
-    "web-ext": "^10.9.0"
+    "selenium-webdriver": "^4.55.0",
+    "web-ext": "^10.10.0"
   }
 }
